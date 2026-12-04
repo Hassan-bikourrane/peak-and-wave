@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination | Peak & Wave</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            cream: '#FDF8F3'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+  <header class="navbar">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-20">
+      <a href="../index.html" class="logo">
+        <svg class="logo-icon" viewBox="0 0 200 200"><circle cx="100" cy="90" r="70" fill="#EB7C33"/><circle cx="100" cy="55" r="12" fill="#fff"/><path d="M30 130 Q60 100 100 120 Q140 140 170 110 Q180 130 170 150 Q100 180 30 150 Z" fill="#24AEE5"/></svg>
+        <div class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></div>
+      </a>
+      <a href="destinations.html" class="nav-link">← Destinations</a>
+    </div>
+  
+          <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+  </header>
+
+  <main id="dest-detail">
+    <!-- Populated by JS -->
+  </main>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/destinations.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id') || 'atlas';
+    const dest = destinations.find(d => d.id === id) || destinations[0];
+    
+    document.getElementById('dest-detail').innerHTML = `
+      <section class="relative h-[60vh] min-h-[400px]">
+        <img src="${dest.image}" alt="${getDestName(dest)}" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-8 text-white max-w-7xl mx-auto">
+          <h1 class="font-serif text-4xl md:text-5xl font-bold mb-2">${getDestName(dest)}</h1>
+          <p class="text-lg opacity-90">${getDestShort(dest)}</p>
+        </div>
+      </section>
+      
+      <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4">
+          <p class="text-lg text-gray-700 leading-relaxed mb-10">${getDestDesc(dest)}</p>
+          
+          <div class="grid sm:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+              <p class="text-sm text-gray-500 mb-1" data-i18n="difficulty">Difficulty</p>
+              <p class="font-semibold capitalize">${t(dest.difficulty)}</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+              <p class="text-sm text-gray-500 mb-1" data-i18n="season">Best Season</p>
+              <p class="font-semibold capitalize">${t(dest.season)}</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+              <p class="text-sm text-gray-500 mb-1">Duration</p>
+              <p class="font-semibold">${dest.duration}</p>
+            </div>
+          </div>
+          
+          <h2 class="font-serif text-2xl font-bold mb-4">Activities</h2>
+          <div class="flex flex-wrap gap-2 mb-10">
+            ${dest.activities.map(a => `<span class="badge badge-blue">${a}</span>`).join('')}
+          </div>
+          
+          <div class="flex items-center justify-between bg-sand p-6 rounded-2xl">
+            <div>
+              <p class="text-sm text-gray-600" data-i18n="from">From</p>
+              <p class="price text-3xl">${formatPrice(dest.priceFrom)}</p>
+            </div>
+            <a href="adventures.html" class="btn btn-primary" data-i18n="book_now">Book Now</a>
+          </div>
+        </div>
+      </section>
+    `;
+  </script>
+</body>
+</html>

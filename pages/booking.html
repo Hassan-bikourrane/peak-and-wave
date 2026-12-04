@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Adventure | Peak & Wave</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            cream: '#FDF8F3'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+  <header class="navbar">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-20">
+      <a href="../index.html" class="logo">
+        <svg class="logo-icon" viewBox="0 0 200 200"><circle cx="100" cy="90" r="70" fill="#EB7C33"/><circle cx="100" cy="55" r="12" fill="#fff"/><path d="M30 130 Q60 100 100 120 Q140 140 170 110 Q180 130 170 150 Q100 180 30 150 Z" fill="#24AEE5"/></svg>
+        <div class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></div>
+      </a>
+      <a href="adventures.html" class="nav-link">← Back</a>
+
+          <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20">
+    <div class="max-w-2xl mx-auto px-4">
+      <h1 class="section-title font-serif mb-2" data-i18n="booking_title">Book Your Adventure</h1>
+      <p class="text-sm text-gray-600 mb-8" data-i18n="booking_demo_note">This is a simulated booking. No real reservation has been made.</p>
+      
+      <div id="booking-form" class="bg-white rounded-2xl p-8 shadow-md space-y-6">
+        <div>
+          <label class="block text-sm font-medium mb-2" data-i18n="booking_select_date">Select Date</label>
+          <input type="date" id="book-date" class="form-input" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2" data-i18n="booking_travelers">Number of Travelers</label>
+          <input type="number" id="book-travelers" class="form-input" min="1" max="20" value="2" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2" data-i18n="contact_name">Full Name</label>
+          <input type="text" id="book-name" class="form-input" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2" data-i18n="contact_email">Email Address</label>
+          <input type="email" id="book-email" class="form-input" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-2">Special Requests</label>
+          <textarea id="book-notes" class="form-input" rows="3"></textarea>
+        </div>
+        <div class="flex justify-between items-center border-t pt-6">
+          <div>
+            <span class="text-sm text-gray-600" data-i18n="booking_total">Estimated Total</span>
+            <p id="book-total" class="price text-2xl">—</p>
+          </div>
+          <button type="button" id="submit-booking" class="btn btn-primary" data-i18n="booking_submit">Submit Booking Request</button>
+        </div>
+      </div>
+      
+      <div id="booking-success" class="hidden text-center py-16">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-3xl">✓</div>
+        <h2 class="font-serif text-2xl mb-2" data-i18n="booking_success">Your booking request has been submitted successfully (demo).</h2>
+        <a href="adventures.html" class="btn btn-secondary mt-6">Back to Adventures</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/destinations.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const advId = params.get('id') || 'a1';
+    const adventure = adventures.find(a => a.id === advId) || adventures[0];
+    
+    function updateTotal() {
+      const travelers = parseInt(document.getElementById('book-travelers').value) || 1;
+      document.getElementById('book-total').textContent = formatPrice(adventure.price * travelers);
+    }
+    
+    document.getElementById('book-travelers').addEventListener('input', updateTotal);
+    updateTotal();
+    
+    document.getElementById('submit-booking').addEventListener('click', () => {
+      const name = document.getElementById('book-name').value;
+      const email = document.getElementById('book-email').value;
+      const date = document.getElementById('book-date').value;
+      if (!name || !email || !date) {
+        alert('Please fill required fields');
+        return;
+      }
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

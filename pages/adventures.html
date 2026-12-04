@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventures | Peak & Wave Adventures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            brown: '#8D5B3C',
+            'muted-blue': '#387784',
+            cream: '#FDF8F3',
+            sand: '#F5EDE4'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+  <header class="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="../index.html" class="logo">
+          <svg class="logo-icon" viewBox="0 0 200 200"><circle cx="100" cy="90" r="70" fill="#EB7C33"/><circle cx="100" cy="55" r="12" fill="#fff"/><path d="M30 130 Q60 100 100 120 Q140 140 170 110 Q180 130 170 150 Q100 180 30 150 Z" fill="#24AEE5"/></svg>
+          <div class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a>
+          <a href="destinations.html" class="nav-link" data-i18n="nav_destinations">Destinations</a>
+          <a href="adventures.html" class="nav-link active" data-i18n="nav_adventures">Adventures</a>
+          <a href="shop.html" class="nav-link" data-i18n="nav_shop">Shop</a>
+          <a href="about.html" class="nav-link" data-i18n="nav_about">About Us</a>
+          <a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-1 border border-gray-200 rounded-full p-1">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="ar">ع</button>
+          </div>
+          
+          <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <a href="cart.html" class="relative p-2 cart-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="cart-count" style="display:none">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h1 class="section-title font-serif" data-i18n="featured_adventures">Featured Adventures</h1>
+        <p class="section-subtitle mx-auto mt-3">Curated packages for unforgettable Moroccan experiences</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="adv-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-white/60">
+      <p>© 2025 Peak & Wave Adventures.</p>
+    </div>
+  </footer>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/destinations.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('adv-grid');
+      grid.innerHTML = adventures.map(a => `
+        <article class="card reveal flex flex-col md:flex-row overflow-hidden">
+          <div class="md:w-2/5 img-zoom">
+            <img src="${a.image}" alt="${getAdvTitle(a)}" class="w-full h-56 md:h-full object-cover">
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-serif font-bold text-2xl mb-2">${getAdvTitle(a)}</h3>
+            <div class="flex flex-wrap gap-3 text-sm text-gray-600 mb-4">
+              <span>${a.duration} ${t('days')}</span>
+              <span class="badge badge-orange">${t(a.difficulty)}</span>
+              <span>Group: ${a.groupSize}</span>
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <span class="price text-2xl">${formatPrice(a.price)}</span>
+              <a href="booking.html?id=${a.id}" class="btn btn-primary" data-i18n="book_now">Book Now</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')), 50);
+    });
+  </script>
+</body>
+</html>

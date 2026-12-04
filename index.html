@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peak & Wave Adventures | Explore Nature, Embrace Adventure</title>
+  <meta name="description" content="Moroccan nature-based adventure travel. Discover peaks, deserts and waves with Peak & Wave Adventures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            brown: '#8D5B3C',
+            'muted-blue': '#387784',
+            cream: '#FDF8F3',
+            sand: '#F5EDE4'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+
+  <!-- Site Header -->
+  <header class="navbar" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="logo" aria-label="Peak & Wave Adventures Home">
+          <svg class="logo-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="100" cy="90" r="70" fill="#EB7C33"/>
+            <circle cx="100" cy="55" r="12" fill="#FFFFFF"/>
+            <ellipse cx="70" cy="70" rx="18" ry="8" fill="#FFFFFF" opacity="0.7"/>
+            <ellipse cx="130" cy="65" rx="15" ry="7" fill="#FFFFFF" opacity="0.6"/>
+            <path d="M60 110 L100 70 L140 110 Z" fill="#133D33"/>
+            <g fill="#000000">
+              <circle cx="100" cy="78" r="4"/>
+              <rect x="97" y="82" width="6" height="12" rx="1"/>
+              <path d="M97 94 L92 105 M103 94 L108 105" stroke="#000" stroke-width="2.5" fill="none"/>
+            </g>
+            <path d="M30 130 Q60 100 100 120 Q140 140 170 110 Q180 130 170 150 Q100 180 30 150 Z" fill="#24AEE5"/>
+          </svg>
+          <span class="logo-text hidden sm:block">
+            PEAK&WAVE
+            <span>adventures</span>
+          </span>
+        </a>
+
+        <nav class="hidden lg:block" aria-label="Main navigation">
+          <ul class="flex items-center gap-8 list-none m-0 p-0">
+            <li><a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a></li>
+            <li><a href="pages/destinations.html" class="nav-link" data-i18n="nav_destinations">Destinations</a></li>
+            <li><a href="pages/adventures.html" class="nav-link" data-i18n="nav_adventures">Adventures</a></li>
+            <li><a href="pages/shop.html" class="nav-link" data-i18n="nav_shop">Shop</a></li>
+            <li><a href="pages/about.html" class="nav-link" data-i18n="nav_about">About Us</a></li>
+            <li><a href="pages/contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-3" role="group" aria-label="Site tools">
+          <div class="hidden sm:flex items-center gap-1 border rounded-full p-1" style="border-color:var(--border-color)" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
+          </div>
+
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <a href="pages/shop.html#wishlist" class="relative p-2 hover:text-orange transition" aria-label="Wishlist">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="wishlist-count" style="display:none" aria-live="polite">0</span>
+          </a>
+
+          <a href="pages/cart.html" class="relative p-2 hover:text-orange transition cart-icon" aria-label="Shopping cart">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H1"/></svg>
+            <span class="cart-count" style="display:none" aria-live="polite">0</span>
+          </a>
+
+          <button type="button" class="menu-toggle lg:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobile-nav" class="mobile-menu" aria-label="Mobile navigation" hidden>
+    <button type="button" class="close-menu absolute top-6 right-6 p-2" aria-label="Close menu">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <ul class="flex flex-col gap-6 text-2xl font-serif font-bold list-none m-0 p-0">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="pages/destinations.html" data-i18n="nav_destinations">Destinations</a></li>
+      <li><a href="pages/adventures.html" data-i18n="nav_adventures">Adventures</a></li>
+      <li><a href="pages/shop.html" data-i18n="nav_shop">Shop</a></li>
+      <li><a href="pages/about.html" data-i18n="nav_about">About Us</a></li>
+      <li><a href="pages/contact.html" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="mt-10 flex gap-2" role="group" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="ar">ع</button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80');" role="img" aria-label="Mountain landscape at sunrise"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-glow" style="top:20%; left:10%;" aria-hidden="true"></div>
+      <div class="float-orb orange" style="top:10%; right:5%;" aria-hidden="true"></div>
+      <div class="float-orb blue" style="bottom:20%; left:5%;" aria-hidden="true"></div>
+
+      <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+        <div class="max-w-2xl">
+          <h1 id="hero-heading" class="hero-title font-serif text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight" data-i18n="hero_title" data-split>
+            Explore Nature, Embrace Adventure
+          </h1>
+          <p class="hero-desc text-lg sm:text-xl text-white/90 mb-8 max-w-lg" data-i18n="hero_subtitle">
+            Discover Morocco's peaks, deserts, and waves through curated immersive experiences.
+          </p>
+          <div class="hero-cta flex flex-wrap gap-4">
+            <a href="pages/destinations.html" class="btn btn-primary btn-pulse text-lg px-8 py-4" data-i18n="hero_cta_explore">Explore Destinations</a>
+            <a href="pages/shop.html" class="btn btn-outline text-lg px-8 py-4" data-i18n="hero_cta_gear">Discover Our Gear</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z" fill="var(--bg-primary)"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="py-20" style="background:var(--bg-primary)" aria-labelledby="why-us-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="text-center mb-14 reveal">
+          <h2 id="why-us-heading" class="section-title font-serif" data-i18n="why_us">Why Travel With Us</h2>
+        </header>
+        <ul class="grid grid-cols-2 lg:grid-cols-4 gap-6 list-none m-0 p-0 stagger-children">
+          <li class="text-center p-6 rounded-2xl shadow-md" style="background:var(--bg-card)">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-orange/10 flex items-center justify-center text-orange" aria-hidden="true">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-semibold mb-1" data-i18n="why_price">Best Price Guarantee</h3>
+          </li>
+          <li class="text-center p-6 rounded-2xl shadow-md" style="background:var(--bg-card)">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-blue/10 flex items-center justify-center text-blue" aria-hidden="true">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18.364 5.636a9 9 0 010 12.728M5.636 18.364a9 9 0 010-12.728M12 8v4l2 2"/></svg>
+            </div>
+            <h3 class="font-semibold mb-1" data-i18n="why_support">24/7 Support</h3>
+          </li>
+          <li class="text-center p-6 rounded-2xl shadow-md" style="background:var(--bg-card)">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-forest/10 flex items-center justify-center text-forest" aria-hidden="true">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="font-semibold mb-1" data-i18n="why_sustainable">Sustainable Travel</h3>
+          </li>
+          <li class="text-center p-6 rounded-2xl shadow-md" style="background:var(--bg-card)">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-brown/10 flex items-center justify-center text-brown" aria-hidden="true">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3 class="font-semibold mb-1" data-i18n="why_trusted">Trusted by Explorers</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="py-20" style="background:var(--bg-secondary)" aria-labelledby="destinations-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 reveal">
+          <div>
+            <h2 id="destinations-heading" class="section-title font-serif" data-i18n="popular_destinations">Popular Destinations</h2>
+            <p class="section-subtitle mt-2" data-i18n="hero_subtitle">Discover Morocco's peaks, deserts, and waves</p>
+          </div>
+          <a href="pages/destinations.html" class="btn btn-secondary mt-4 sm:mt-0" data-i18n="view_all">View All</a>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid" role="list">
+          <!-- Populated by JS as articles -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Adventures -->
+    <section class="py-20" style="background:var(--bg-primary)" aria-labelledby="adventures-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 reveal">
+          <div>
+            <h2 id="adventures-heading" class="section-title font-serif" data-i18n="featured_adventures">Featured Adventures</h2>
+          </div>
+          <a href="pages/adventures.html" class="btn btn-secondary mt-4 sm:mt-0" data-i18n="view_all">View All</a>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="adventures-grid" role="list">
+          <!-- Populated by JS as articles -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop Essentials -->
+    <section class="py-20 bg-forest text-white" aria-labelledby="shop-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 reveal">
+          <div>
+            <h2 id="shop-heading" class="section-title font-serif text-white" data-i18n="shop_essentials">Adventure Essentials</h2>
+            <p class="text-white/70 mt-2" data-i18n="shop_subtitle">Equip yourself for every peak and every wave.</p>
+          </div>
+          <a href="pages/shop.html" class="btn btn-primary mt-4 sm:mt-0" data-i18n="view_all">View All</a>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid" role="list">
+          <!-- Populated by JS as articles -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="py-24 relative overflow-hidden" aria-labelledby="cta-heading">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600&q=80');" role="img" aria-label="Sahara desert dunes at sunset"></div>
+      <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+      <div class="relative max-w-3xl mx-auto text-center px-4 reveal">
+        <h2 id="cta-heading" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">Ready for your next adventure?</h2>
+        <p class="text-white/90 text-lg mb-8">From the High Atlas to the Atlantic waves — your Moroccan journey starts here.</p>
+        <a href="pages/destinations.html" class="btn btn-primary text-lg px-10 py-4" data-i18n="hero_cta_explore">Explore Destinations</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="footer pt-16 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <section aria-label="Brand">
+          <a href="index.html" class="logo mb-4 inline-flex">
+            <svg class="logo-icon" viewBox="0 0 200 200" width="40" height="40" aria-hidden="true">
+              <circle cx="100" cy="90" r="70" fill="#EB7C33"/>
+              <circle cx="100" cy="55" r="12" fill="#FFFFFF"/>
+              <path d="M30 130 Q60 100 100 120 Q140 140 170 110 Q180 130 170 150 Q100 180 30 150 Z" fill="#24AEE5"/>
+            </svg>
+            <span class="logo-text text-white">
+              PEAK&WAVE
+              <span class="text-white/60">adventures</span>
+            </span>
+          </a>
+          <p class="text-white/70 text-sm" data-i18n="footer_tagline">Explore nature, embrace adventure.</p>
+        </section>
+        <nav aria-label="Explore">
+          <h3 class="font-semibold mb-4" data-i18n="footer_explore">Explore</h3>
+          <ul class="space-y-2 text-sm list-none m-0 p-0">
+            <li><a href="pages/destinations.html" data-i18n="nav_destinations">Destinations</a></li>
+            <li><a href="pages/adventures.html" data-i18n="nav_adventures">Adventures</a></li>
+            <li><a href="pages/shop.html" data-i18n="nav_shop">Shop</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h3 class="font-semibold mb-4" data-i18n="footer_company">Company</h3>
+          <ul class="space-y-2 text-sm list-none m-0 p-0">
+            <li><a href="pages/about.html" data-i18n="nav_about">About Us</a></li>
+            <li><a href="pages/contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+        <address class="not-italic">
+          <h3 class="font-semibold mb-4" data-i18n="footer_support">Support</h3>
+          <ul class="space-y-2 text-sm text-white/70 list-none m-0 p-0">
+            <li><a href="tel:+212678910234">+212 678 910 234</a></li>
+            <li><a href="mailto:info@peakwave.com">info@peakwave.com</a></li>
+            <li>Casablanca, Morocco</li>
+          </ul>
+        </address>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/60">
+        <p>© 2025 Peak & Wave Adventures. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        <nav aria-label="Social media">
+          <ul class="flex gap-4 list-none m-0 p-0">
+            <li><a href="#" aria-label="Instagram">IG</a></li>
+            <li><a href="#" aria-label="Facebook">FB</a></li>
+            <li><a href="#" aria-label="X (Twitter)">X</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/destinations.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const destGrid = document.getElementById('destinations-grid');
+      if (destGrid) {
+        destGrid.innerHTML = destinations.slice(0, 6).map(d => createDestinationCard(d)).join('');
+      }
+
+      const advGrid = document.getElementById('adventures-grid');
+      if (advGrid) {
+        advGrid.innerHTML = adventures.map(a => `
+          <article class="card reveal overflow-hidden" role="listitem">
+            <a href="pages/booking.html?id=${a.id}">
+              <figure class="img-zoom h-48 m-0">
+                <img src="${a.image}" alt="${getAdvTitle(a)}" class="w-full h-full object-cover" loading="lazy">
+              </figure>
+              <div class="p-5">
+                <h3 class="font-serif font-bold text-lg mb-2">${getAdvTitle(a)}</h3>
+                <div class="flex items-center justify-between text-sm mb-3" style="color:var(--text-muted)">
+                  <span>${a.duration} ${t('days')}</span>
+                  <span class="badge badge-orange">${t(a.difficulty)}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="price">${formatPrice(a.price)}</span>
+                  <span class="text-sm text-muted-blue" data-i18n="book_now">Book Now</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        `).join('');
+      }
+
+      const prodGrid = document.getElementById('products-grid');
+      if (prodGrid) {
+        prodGrid.innerHTML = products.filter(p => p.featured).slice(0, 4).map(p => createProductCard(p)).join('');
+      }
+
+      document.querySelectorAll('[data-add-cart]').forEach(btn => {
+        btn.addEventListener('click', (e) => { e.preventDefault(); addToCart(btn.dataset.addCart); });
+      });
+      document.querySelectorAll('[data-wishlist]').forEach(btn => {
+        btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(btn.dataset.wishlist); });
+      });
+
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }, 100);
+
+      // Mobile menu accessibility
+      const menuBtn = document.querySelector('.menu-toggle');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.hidden = false;
+          mobileMenu.classList.add('open');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        });
+        const closeBtn = document.querySelector('.close-menu');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            setTimeout(() => { mobileMenu.hidden = true; }, 400);
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
