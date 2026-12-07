@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination | Peak & Wave Adventures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            cream: '#FDF8F3'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.75rem; }
+    .gallery-grid .g-item { overflow: hidden; border-radius: 0.75rem; cursor: pointer; position: relative; }
+    .gallery-grid .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .gallery-grid .g-item:hover img { transform: scale(1.06); }
+    .gallery-grid .g-wide { grid-column: span 7; min-height: 280px; }
+    .gallery-grid .g-tall { grid-column: span 5; min-height: 280px; }
+    .gallery-grid .g-sq { grid-column: span 4; min-height: 200px; }
+    @media (max-width: 768px) {
+      .gallery-grid .g-wide, .gallery-grid .g-tall, .gallery-grid .g-sq { grid-column: span 12; min-height: 200px; }
+    }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.92);
+      display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 0.5rem; }
+    .lightbox-close {
+      position: absolute; top: 1.25rem; right: 1.25rem; width: 44px; height: 44px;
+      border-radius: 50%; background: rgba(255,255,255,0.15); color: white; border: none;
+      cursor: pointer; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+    }
+    .activity-card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); overflow: hidden; transition: all 0.35s ease;
+    }
+    .activity-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(235,124,51,0.25); }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 1.25rem; text-align: center;
+    }
+    .stat-card .label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .stat-card .value { font-weight: 600; color: var(--text-primary); text-transform: capitalize; }
+    .booking-panel {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl); padding: 1.75rem; box-shadow: var(--shadow-lg);
+      position: sticky; top: 6rem;
+    }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--color-orange); margin-bottom: 0.5rem;
+    }
+  </style>
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+
+  <header class="navbar" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-10 justify-between h-20">
+        <a href="../index.html" class="logo" aria-label="Peak & Wave Home">
+          <img class="logo-icon" src="../logo.png" alt="Peak & Wave logo">
+          <span class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></span>
+        </a>
+        <nav class="flex items-center gap-4">
+          <a href="destinations.html" class="nav-link">← <span data-i18n="nav_destinations">Destinations</span></a>
+          <button type="button" class="theme-toggle site-theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="relative p-2 cart-icon" data-open-cart aria-label="Shopping cart">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="cart-count" style="display:none">0</span>
+          </button>
+          <button type="button" class="drawer-nav-btn" data-open-bookings data-i18n="nav_bookings">Bookings</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="dest-detail">
+    <!-- Populated by JS -->
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <img src="" alt="" id="lightbox-img">
+  </div>
+
+  <footer class="footer pt-10 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-white/60">
+      <p>© 2025 Peak & Wave Adventures. <span data-i18n="footer_rights">All rights reserved.</span></p>
+    </div>
+  </footer>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/destinations.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id') || 'atlas';
+    const dest = destinations.find(d => d.id === id) || destinations[0];
+    const relatedAdvs = adventures.filter(a => a.destination === dest.id);
+
+    document.title = getDestName(dest) + ' | Peak & Wave Adventures';
+
+    function renderActivities() {
+      if (!dest.activities || !dest.activities.length) return '';
+      return dest.activities.map(a => `
+        <article class="activity-card reveal">
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="font-serif font-bold text-lg" style="color:var(--text-primary)">${tField(a.name)}</h3>
+              <span class="badge badge-orange shrink-0">${t(a.difficulty) || a.difficulty}</span>
+            </div>
+            <p class="text-sm mb-3" style="color:var(--text-secondary)">${tField(a.desc)}</p>
+            <p class="text-xs" style="color:var(--text-muted)">${a.duration}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAttractions() {
+      if (!dest.attractions || !dest.attractions.length) return '';
+      return dest.attractions.map(a => `
+        <article class="p-5 rounded-xl reveal" style="background:var(--bg-card);border:1px solid var(--border-color)">
+          <h3 class="font-serif font-bold text-lg mb-2" style="color:var(--text-primary)">${tField(a.name)}</h3>
+          <p class="text-sm" style="color:var(--text-secondary)">${tField(a.desc)}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderPackages() {
+      if (!relatedAdvs.length) {
+        return `<p class="text-sm" style="color:var(--text-muted)">No packaged adventures listed for this destination yet. You can still send an enquiry below.</p>`;
+      }
+      return relatedAdvs.map(a => `
+        <article class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl reveal" style="background:var(--bg-card);border:1px solid var(--border-color)">
+          <img src="${a.image}" alt="${getAdvTitle(a)}" class="w-full sm:w-36 h-28 object-cover rounded-lg shrink-0" loading="lazy">
+          <div class="flex-1">
+            <h3 class="font-serif font-bold text-lg mb-1" style="color:var(--text-primary)">${getAdvTitle(a)}</h3>
+            <div class="flex flex-wrap gap-2 text-sm mb-2" style="color:var(--text-muted)">
+              <span>${a.duration} ${t('days') || 'days'}</span>
+              <span>·</span>
+              <span class="capitalize">${t(a.difficulty) || a.difficulty}</span>
+              <span>·</span>
+              <span class="price">${formatPrice(a.price)}</span>
+            </div>
+            <p class="text-xs mb-3" style="color:var(--text-secondary)">Includes: ${a.included.join(', ')}</p>
+            <a href="booking.html?destination=${dest.id}&adventure=${a.id}" class="btn btn-primary btn-sm">Book this package</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const imgs = dest.gallery && dest.gallery.length ? dest.gallery : [dest.image];
+      const classes = ['g-wide', 'g-tall', 'g-sq', 'g-sq', 'g-sq', 'g-wide'];
+      return imgs.slice(0, 6).map((src, i) => `
+        <div class="g-item ${classes[i] || 'g-sq'}" data-full="${src}">
+          <img src="${src}" alt="${getDestName(dest)} photo ${i + 1}" loading="lazy">
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('dest-detail').innerHTML = `
+      <!-- Hero -->
+      <section class="relative min-h-[70vh] flex items-end" aria-labelledby="dest-hero-title">
+        <div class="absolute inset-0">
+          <img src="${dest.image}" alt="${getDestName(dest)}" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.35) 100%)"></div>
+        </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-32">
+          <p class="text-orange font-semibold tracking-wide text-sm mb-2">${tField(dest.region)}</p>
+          <h1 id="dest-hero-title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 hero-title">${getDestName(dest)}</h1>
+          <p class="text-lg sm:text-xl text-white/90 max-w-2xl mb-8">${getDestShort(dest)}</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#experiences" class="btn btn-primary btn-pulse">Explore Experiences</a>
+            <a href="#booking" class="btn btn-outline">Book This Destination</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats strip -->
+      <section class="py-8" style="background:var(--bg-secondary)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="stat-card reveal">
+              <p class="label" data-i18n="difficulty">Difficulty</p>
+              <p class="value">${t(dest.difficulty) || dest.difficulty}</p>
+            </div>
+            <div class="stat-card reveal stagger-1">
+              <p class="label" data-i18n="season">Best Season</p>
+              <p class="value">${t(dest.season) || dest.season}</p>
+            </div>
+            <div class="stat-card reveal stagger-2">
+              <p class="label">Duration</p>
+              <p class="value">${dest.duration}</p>
+            </div>
+            <div class="stat-card reveal stagger-3">
+              <p class="label" data-i18n="from">From</p>
+              <p class="value price">${formatPrice(dest.priceFrom)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-3 gap-12">
+          <!-- Main column -->
+          <div class="lg:col-span-2 space-y-16">
+            <!-- About -->
+            <section class="reveal" aria-labelledby="about-heading">
+              <p class="section-label">About</p>
+              <h2 id="about-heading" class="font-serif text-3xl font-bold mb-4" style="color:var(--text-primary)">About this destination</h2>
+              <p class="text-lg leading-relaxed mb-4" style="color:var(--text-secondary)">${getDestDesc(dest)}</p>
+              <p class="leading-relaxed" style="color:var(--text-secondary)">${getDestIntro(dest)}</p>
+            </section>
+
+            <!-- Gallery -->
+            <section class="reveal" aria-labelledby="gallery-heading">
+              <p class="section-label">Gallery</p>
+              <h2 id="gallery-heading" class="font-serif text-3xl font-bold mb-6" style="color:var(--text-primary)">Photography</h2>
+              <div class="gallery-grid" id="gallery">
+                ${renderGallery()}
+              </div>
+            </section>
+
+            <!-- Experiences -->
+            <section id="experiences" class="reveal" aria-labelledby="exp-heading">
+              <p class="section-label">Experiences</p>
+              <h2 id="exp-heading" class="font-serif text-3xl font-bold mb-6" style="color:var(--text-primary)">Things to do</h2>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${renderActivities()}
+              </div>
+            </section>
+
+            <!-- Attractions -->
+            <section class="reveal" aria-labelledby="attr-heading">
+              <p class="section-label">Highlights</p>
+              <h2 id="attr-heading" class="font-serif text-3xl font-bold mb-6" style="color:var(--text-primary)">Main attractions</h2>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${renderAttractions()}
+              </div>
+            </section>
+
+            <!-- Best time -->
+            <section class="reveal" aria-labelledby="season-heading">
+              <p class="section-label">When to go</p>
+              <h2 id="season-heading" class="font-serif text-3xl font-bold mb-4" style="color:var(--text-primary)">Best time to visit</h2>
+              <p class="leading-relaxed" style="color:var(--text-secondary)">${getDestSeason(dest)}</p>
+            </section>
+
+            <!-- Practical -->
+            <section class="reveal" aria-labelledby="practical-heading">
+              <p class="section-label">Plan your trip</p>
+              <h2 id="practical-heading" class="font-serif text-3xl font-bold mb-4" style="color:var(--text-primary)">Practical information</h2>
+              <p class="leading-relaxed mb-4" style="color:var(--text-secondary)">${getDestPractical(dest)}</p>
+              ${getDestBring(dest) ? `<div class="p-4 rounded-xl" style="background:var(--bg-secondary);border:1px solid var(--border-color)"><p class="text-sm font-semibold mb-1" style="color:var(--text-primary)">What to bring</p><p class="text-sm" style="color:var(--text-secondary)">${getDestBring(dest)}</p></div>` : ''}
+            </section>
+
+            <!-- Packages -->
+            <section class="reveal" aria-labelledby="pkg-heading">
+              <p class="section-label">Packages</p>
+              <h2 id="pkg-heading" class="font-serif text-3xl font-bold mb-6" style="color:var(--text-primary)">Available adventures</h2>
+              <div class="space-y-4">
+                ${renderPackages()}
+              </div>
+            </section>
+
+            <!-- Recommended gear -->
+            <section class="reveal" aria-labelledby="gear-heading">
+              <p class="section-label">Equip</p>
+              <h2 id="gear-heading" class="font-serif text-3xl font-bold mb-2" style="color:var(--text-primary)">Recommended gear</h2>
+              <p class="text-sm mb-6" style="color:var(--text-muted)">Equipment that pairs well with this destination.</p>
+              <div class="grid sm:grid-cols-2 gap-4" id="gear-grid"></div>
+              <a href="shop.html" class="btn btn-secondary btn-sm mt-4 inline-flex">Browse all gear</a>
+            </section>
+          </div>
+
+          <!-- Sidebar booking -->
+          <aside class="lg:col-span-1">
+            <div class="booking-panel reveal" id="booking">
+              <h2 class="font-serif text-xl font-bold mb-1" style="color:var(--text-primary)">Book or enquire</h2>
+              <p class="text-sm mb-5" style="color:var(--text-muted)">${getDestName(dest)}</p>
+              <form id="dest-booking-form" class="space-y-4">
+                <input type="hidden" name="destination" value="${dest.id}">
+                <div>
+                  <label for="bk-package" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Package (optional)</label>
+                  <select id="bk-package" name="package" class="form-input">
+                    <option value="">General enquiry</option>
+                    ${relatedAdvs.map(a => `<option value="${a.id}" data-price="${a.price}">${getAdvTitle(a)} — ${formatPrice(a.price)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label for="bk-date" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Preferred date</label>
+                  <input type="date" id="bk-date" name="date" class="form-input" required>
+                </div>
+                <div>
+                  <label for="bk-travelers" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Travelers</label>
+                  <input type="number" id="bk-travelers" name="travelers" class="form-input" min="1" max="20" value="2" required>
+                </div>
+                <div>
+                  <label for="bk-name" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Full name</label>
+                  <input type="text" id="bk-name" name="name" class="form-input" required autocomplete="name">
+                </div>
+                <div>
+                  <label for="bk-email" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Email</label>
+                  <input type="email" id="bk-email" name="email" class="form-input" required autocomplete="email">
+                </div>
+                <div>
+                  <label for="bk-phone" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Phone</label>
+                  <input type="tel" id="bk-phone" name="phone" class="form-input" autocomplete="tel">
+                </div>
+                <div>
+                  <label for="bk-notes" class="block text-sm font-medium mb-1" style="color:var(--text-primary)">Notes</label>
+                  <textarea id="bk-notes" name="notes" class="form-input" rows="3" placeholder="Special requests..."></textarea>
+                </div>
+                <div class="p-3 rounded-lg text-sm" style="background:var(--bg-secondary);border:1px solid var(--border-color)">
+                  <div class="flex justify-between mb-1">
+                    <span style="color:var(--text-muted)">Est. total</span>
+                    <span class="price font-bold" id="bk-total">${formatPrice(dest.priceFrom)}</span>
+                  </div>
+                  <p class="text-xs" style="color:var(--text-muted)">Indicative · confirmed after enquiry</p>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Submit enquiry</button>
+              </form>
+              <div id="bk-success" class="hidden text-center py-6">
+                <p class="text-lg font-semibold mb-2" style="color:var(--color-orange)">Request received</p>
+                <p class="text-sm" style="color:var(--text-secondary)">This is a frontend demo. No real booking was sent. We would normally confirm by email.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    // Gallery lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('#gallery .g-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lbImg.src = item.dataset.full;
+        lbImg.alt = item.querySelector('img').alt;
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // Price estimate
+    function updateTotal() {
+      const sel = document.getElementById('bk-package');
+      const travelers = parseInt(document.getElementById('bk-travelers').value, 10) || 1;
+      const opt = sel.options[sel.selectedIndex];
+      const unit = opt && opt.dataset.price ? parseFloat(opt.dataset.price) : dest.priceFrom;
+      document.getElementById('bk-total').textContent = formatPrice(unit * travelers);
+    }
+    document.getElementById('bk-package').addEventListener('change', updateTotal);
+    document.getElementById('bk-travelers').addEventListener('input', updateTotal);
+    updateTotal();
+
+    // Form submit (demo)
+    document.getElementById('dest-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('dest-booking-form').classList.add('hidden');
+      document.getElementById('bk-success').classList.remove('hidden');
+    });
+
+    // Reveals
+    
+    // Recommended gear
+    const gearGrid = document.getElementById('gear-grid');
+    if (gearGrid && typeof productsForDestination === 'function') {
+      const gear = productsForDestination(dest.id).slice(0, 4);
+      if (gear.length) {
+        gearGrid.innerHTML = gear.map(p => `
+          <article class="flex gap-3 p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-color)">
+            <a href="product-details.html?id=${encodeURIComponent(p.id)}" aria-label="View ${getProductName(p)}">
+              <img src="${p.image}" alt="${getProductName(p)}" class="w-20 h-20 object-cover rounded-lg" loading="lazy">
+            </a>
+            <div class="flex-1 min-w-0">
+              <a href="product-details.html?id=${encodeURIComponent(p.id)}" class="font-semibold text-sm hover:text-orange block" style="color:var(--text-primary)">${getProductName(p)}</a>
+              <p class="price text-sm">${formatPrice(p.price)}</p>
+              <button type="button" class="text-xs font-semibold mt-1" style="color:var(--color-orange)" data-add-cart="${p.id}">Add to cart</button>
+            </div>
+          </article>
+        `).join('');
+        gearGrid.querySelectorAll('[data-add-cart]').forEach(btn => {
+          btn.addEventListener('click', () => addToCart(btn.dataset.addCart));
+        });
+      } else {
+        gearGrid.innerHTML = '<p class="text-sm" style="color:var(--text-muted)">Browse the shop for gear suited to this type of adventure.</p>';
+      }
+    }
+
+    setTimeout(() => {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }, 80);
+  </script>
+</body>
+</html>

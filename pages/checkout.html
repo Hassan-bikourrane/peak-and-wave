@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Peak & Wave</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            cream: '#FDF8F3'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+  <header class="navbar">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-20">
+      <a href="../index.html" class="logo">
+        <img class="logo-icon" src="../logo.png" alt="Peak & Wave logo">
+        <div class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></div>
+      </a>
+      <button type="button" class="nav-link" data-open-cart>← Cart</button>
+    </div>
+  
+          <button class="theme-toggle site-theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="drawer-nav-btn" data-open-bookings data-i18n="nav_bookings">Bookings</button>
+
+  </header>
+
+  <main class="pt-28 pb-20">
+    <div class="max-w-3xl mx-auto px-4">
+      <h1 class="section-title font-serif mb-2" data-i18n="checkout_title">Checkout</h1>
+      <p class="text-sm text-orange mb-8" data-i18n="checkout_demo_note">This is a frontend demonstration. No real payment will be processed.</p>
+      
+      <div id="checkout-form" class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-6 shadow-md">
+            <h2 class="font-semibold mb-4" data-i18n="checkout_info">Contact Information</h2>
+            <div class="space-y-3">
+              <input type="text" class="form-input" placeholder="Full Name" id="c-name" required>
+              <input type="email" class="form-input" placeholder="Email" id="c-email" required>
+              <input type="tel" class="form-input" placeholder="Phone" id="c-phone">
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md">
+            <h2 class="font-semibold mb-4" data-i18n="checkout_shipping">Shipping Address</h2>
+            <div class="space-y-3">
+              <input type="text" class="form-input" placeholder="Address" id="c-address">
+              <input type="text" class="form-input" placeholder="City" id="c-city">
+              <input type="text" class="form-input" placeholder="Country" id="c-country" value="Morocco">
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="bg-white rounded-2xl p-6 shadow-md sticky top-28">
+            <h2 class="font-semibold mb-4" data-i18n="checkout_summary">Order Summary</h2>
+            <div id="order-items" class="space-y-3 mb-4 text-sm"></div>
+            <div class="border-t pt-4 space-y-2">
+              <div class="flex justify-between"><span data-i18n="cart_subtotal">Subtotal</span><span id="c-subtotal">0</span></div>
+              <div class="flex justify-between text-sm text-gray-600"><span data-i18n="cart_shipping">Shipping</span><span>50 MAD</span></div>
+              <div class="flex justify-between font-bold text-lg border-t pt-3"><span data-i18n="cart_total">Total</span><span id="c-total" class="price">0</span></div>
+            </div>
+            <button id="place-order" class="btn btn-primary w-full mt-6" data-i18n="checkout_place">Place Order (Demo)</button>
+          </div>
+        </div>
+      </div>
+      
+      <div id="checkout-success" class="hidden text-center py-16">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-3xl">✓</div>
+        <h2 class="font-serif text-2xl mb-2" data-i18n="checkout_success">Thank you! Your demo order has been recorded.</h2>
+        <a href="shop.html" class="btn btn-secondary mt-6">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = getCart();
+      if (cart.length === 0) {
+        location.href = 'cart.html';
+        return;
+      }
+      
+      const itemsEl = document.getElementById('order-items');
+      itemsEl.innerHTML = cart.map(item => {
+        const p = products.find(pr => pr.id === item.id);
+        if (!p) return '';
+        return `<div class="flex justify-between"><span>${getProductName(p)} × ${item.quantity}</span><span>${formatPrice(p.price * item.quantity)}</span></div>`;
+      }).join('');
+      
+      const sub = getCartTotal();
+      document.getElementById('c-subtotal').textContent = formatPrice(sub);
+      document.getElementById('c-total').textContent = formatPrice(sub + 50);
+      
+      document.getElementById('place-order').addEventListener('click', () => {
+        if (!document.getElementById('c-name').value || !document.getElementById('c-email').value) {
+          alert('Please fill contact information');
+          return;
+        }
+        clearCart();
+        document.getElementById('checkout-form').classList.add('hidden');
+        document.getElementById('checkout-success').classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

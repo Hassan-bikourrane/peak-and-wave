@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Peak & Wave Adventures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            cream: '#FDF8F3'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .filter-chip {
+      padding: 0.4rem 0.9rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600;
+      border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .filter-chip:hover { border-color: var(--color-orange); color: var(--text-primary); }
+    .filter-chip.active { background: var(--color-orange); border-color: var(--color-orange); color: #fff; }
+    .cat-card {
+      position: relative; border-radius: 1rem; overflow: hidden; aspect-ratio: 4/3;
+      cursor: pointer; transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+    .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .cat-card:hover img { transform: scale(1.06); }
+    .cat-card .overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%);
+      display: flex; align-items: flex-end; padding: 1.25rem;
+    }
+  </style>
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+  <header class="navbar" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-10 justify-between h-20">
+        <a href="../index.html" class="logo" aria-label="Peak & Wave Home">
+          <img class="logo-icon" src="../logo.png" alt="Peak & Wave logo">
+          <span class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></span>
+        </a>
+        <nav class="hidden lg:block" aria-label="Main">
+          <ul class="flex items-center gap-8 list-none m-0 p-0">
+            <li><a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+            <li><a href="destinations.html" class="nav-link" data-i18n="nav_destinations">Destinations</a></li>
+            <li><a href="adventures.html" class="nav-link" data-i18n="nav_adventures">Adventures</a></li>
+            <li><a href="shop.html" class="nav-link active" data-i18n="nav_shop">Shop</a></li>
+            <li><a href="about.html" class="nav-link" data-i18n="nav_about">About Us</a></li>
+            <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-1 border rounded-full p-1" style="border-color:var(--border-color)">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="ar">ع</button>
+          </div>
+          <button type="button" class="theme-toggle site-theme-toggle" aria-label="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" data-open-cart class="relative p-2 cart-icon" aria-label="Cart">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="cart-count" style="display:none">0</span>
+          </button>
+          <button type="button" class="drawer-nav-btn" data-open-bookings data-i18n="nav_bookings" aria-label="My bookings">Bookings</button>
+          <button type="button" class="menu-toggle lg:hidden p-2" aria-label="Menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-menu" aria-label="Mobile">
+    <button type="button" class="close-menu absolute top-6 right-6 p-2" aria-label="Close"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <ul class="flex flex-col gap-6 text-2xl font-serif font-bold list-none m-0 p-0">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="adventures.html">Adventures</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Shop hero -->
+    <section class="relative min-h-[50vh] flex items-end">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1600&q=80" alt="Outdoor gear on the trail" class="w-full h-full object-cover">
+        <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.3))"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-28 w-full">
+        <p class="text-orange font-semibold tracking-wide text-sm mb-2">EQUIP</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-black text-white mb-3" data-i18n="shop_title">Outdoor Gear & Accessories</h1>
+        <p class="text-white/85 text-lg max-w-xl" data-i18n="shop_subtitle">Equip yourself for every peak and every wave.</p>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-14" style="background:var(--bg-primary)">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-2xl font-bold mb-6" style="color:var(--text-primary)">Shop by category</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filters + grid -->
+    <section class="pb-20" style="background:var(--bg-secondary)" id="catalog">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <div class="flex flex-col lg:flex-row gap-4 lg:items-center justify-between mb-8">
+          <div class="flex flex-wrap gap-2" id="filter-chips" role="group" aria-label="Category filters"></div>
+          <div class="flex flex-wrap gap-3 items-center">
+            <input type="search" id="shop-search" class="form-input" style="max-width:220px" placeholder="Search products…" aria-label="Search">
+            <select id="shop-sort" class="form-input" style="max-width:180px" aria-label="Sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="newest">Newest</option>
+              <option value="name">Name</option>
+            </select>
+            <button type="button" id="clear-filters" class="text-sm font-semibold" style="color:var(--color-orange)">Clear filters</button>
+          </div>
+        </div>
+        <p class="text-sm mb-6" style="color:var(--text-muted)"><span id="result-count">0</span> products</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="shop-grid" role="list"></div>
+        <p id="empty-state" class="hidden text-center py-16" style="color:var(--text-muted)">No products match your filters. Try clearing them.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer pt-10 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-white/60">
+      <p>© 2025 Peak & Wave Adventures.</p>
+    </div>
+  </footer>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let activeCat = 'all';
+    let searchQ = '';
+    let sortBy = 'featured';
+
+    function renderCategories() {
+      document.getElementById('cat-grid').innerHTML = categories.map(c => `
+        <button type="button" class="cat-card" data-cat="${c.id}" aria-label="${getCatName(c)}">
+          <img src="${c.image}" alt="" loading="lazy">
+          <span class="overlay"><span class="text-white font-semibold text-sm">${getCatName(c)}</span></span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          updateChips();
+          renderProducts();
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function updateChips() {
+      const chips = [{ id: 'all', label: 'All' }, ...categories.map(c => ({ id: c.id, label: getCatName(c) }))];
+      document.getElementById('filter-chips').innerHTML = chips.map(c =>
+        `<button type="button" class="filter-chip ${activeCat === c.id ? 'active' : ''}" data-filter="${c.id}">${c.label}</button>`
+      ).join('');
+      document.querySelectorAll('[data-filter]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeCat = b.dataset.filter;
+          updateChips();
+          renderProducts();
+        });
+      });
+    }
+
+    function filtered() {
+      let list = [...products];
+      if (activeCat !== 'all') list = list.filter(p => p.category === activeCat);
+      if (searchQ) {
+        const q = searchQ.toLowerCase();
+        list = list.filter(p => getProductName(p).toLowerCase().includes(q) || p.category.includes(q));
+      }
+      if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'newest') list.sort((a, b) => (b.new ? 1 : 0) - (a.new ? 1 : 0));
+      else if (sortBy === 'name') list.sort((a, b) => getProductName(a).localeCompare(getProductName(b)));
+      else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      return list;
+    }
+
+    function renderProducts() {
+      const list = filtered();
+      document.getElementById('result-count').textContent = list.length;
+      const grid = document.getElementById('shop-grid');
+      const empty = document.getElementById('empty-state');
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(p => {
+        let card;
+        try {
+          card = (typeof createProductCard === 'function')
+            ? createProductCard(p)
+            : fallbackCard(p);
+        } catch (err) {
+          console.error(err);
+          card = fallbackCard(p);
+        }
+        return card.replace(/href="pages\/product-details\.html/g, 'href="product-details.html')
+          .replace(/class="card product-card reveal"/g, 'class="card product-card reveal visible"');
+      }).join('');
+      document.querySelectorAll('[data-add-cart]').forEach(btn => {
+        btn.addEventListener('click', e => { e.preventDefault(); addToCart(btn.dataset.addCart); });
+      });
+      document.querySelectorAll('[data-wishlist]').forEach(btn => {
+        btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleWishlist(btn.dataset.wishlist); });
+      });
+    }
+
+    function fallbackCard(p) {
+      const name = (p.name && (p.name[currentLang] || p.name.en)) || p.id;
+      const price = typeof formatPrice === 'function' ? formatPrice(p.price) : (p.price + ' MAD');
+      return '<article class="card product-card reveal visible" data-category="'+p.category+'" role="listitem">' +
+        '<figure class="relative img-zoom m-0"><a href="product-details.html?id='+p.id+'">' +
+        '<img src="'+p.image+'" alt="'+name+'" class="card-img" loading="lazy"></a></figure>' +
+        '<div class="p-5"><p class="text-sm mb-1 capitalize" style="color:var(--text-muted)">'+p.category+'</p>' +
+        '<h3 class="font-serif font-bold text-lg mb-2"><a href="product-details.html?id='+p.id+'" style="color:var(--text-primary)">'+name+'</a></h3>' +
+        '<div class="flex items-center justify-between mt-3"><span class="price text-xl">'+price+'</span>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-add-cart="'+p.id+'">+</button></div></div></article>';
+    }
+
+    document.getElementById('shop-search').addEventListener('input', e => {
+      searchQ = e.target.value.trim();
+      renderProducts();
+    });
+    document.getElementById('shop-sort').addEventListener('change', e => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      activeCat = 'all';
+      searchQ = '';
+      sortBy = 'featured';
+      document.getElementById('shop-search').value = '';
+      document.getElementById('shop-sort').value = 'featured';
+      updateChips();
+      renderProducts();
+    });
+
+    function initShopCatalog() {
+      const grid = document.getElementById('shop-grid');
+      if (!grid || !Array.isArray(products) || !products.length) {
+        console.error('Peak & Wave shop: product catalog or #shop-grid is unavailable.');
+        return;
+      }
+      renderCategories();
+      updateChips();
+      renderProducts();
+      if (typeof updateCartUI === 'function') updateCartUI();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initShopCatalog, { once: true });
+    } else {
+      initShopCatalog();
+    }
+    window.addEventListener('languageChanged', () => {
+      renderCategories();
+      updateChips();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

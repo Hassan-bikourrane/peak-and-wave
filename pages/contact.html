@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Peak & Wave Adventures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { DEFAULT: '#EB7C33', light: '#f5a05a' },
+            blue: { DEFAULT: '#24AEE5', dark: '#1a8fc4' },
+            forest: '#133D33',
+            brown: '#8D5B3C',
+            'muted-blue': '#387784',
+            cream: '#FDF8F3',
+            sand: '#F5EDE4'
+          },
+          fontFamily: {
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('pw_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="font-sans" style="background:var(--bg-primary)">
+  <header class="navbar" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-10 justify-between h-20">
+        <a href="../index.html" class="logo" aria-label="Peak & Wave Home">
+          <img class="logo-icon" src="../logo.png" alt="Peak & Wave logo">
+          <span class="logo-text hidden sm:block">PEAK&WAVE<span>adventures</span></span>
+        </a>
+        <nav class="hidden lg:block" aria-label="Main navigation">
+          <ul class="flex items-center gap-8 list-none m-0 p-0">
+            <li><a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+            <li><a href="destinations.html" class="nav-link " data-i18n="nav_destinations">Destinations</a></li>
+            <li><a href="adventures.html" class="nav-link " data-i18n="nav_adventures">Adventures</a></li>
+            <li><a href="shop.html" class="nav-link " data-i18n="nav_shop">Shop</a></li>
+            <li><a href="about.html" class="nav-link " data-i18n="nav_about">About Us</a></li>
+            <li><a href="contact.html" class="nav-link active" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-3" role="group" aria-label="Site tools">
+          <div class="hidden sm:flex items-center gap-1 border rounded-full p-1" style="border-color:var(--border-color)" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="ar">ع</button>
+          </div>
+          <button type="button" class="theme-toggle site-theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" data-open-cart class="relative p-2 cart-icon" aria-label="Cart">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="cart-count" style="display:none">0</span>
+          </button>
+          <button type="button" class="drawer-nav-btn" data-open-bookings data-i18n="nav_bookings" aria-label="My bookings">Bookings</button>
+          <button type="button" class="menu-toggle lg:hidden p-2" aria-label="Open menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" aria-label="Mobile navigation">
+    <button type="button" class="close-menu absolute top-6 right-6 p-2" aria-label="Close menu"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <ul class="flex flex-col gap-6 text-2xl font-serif font-bold list-none m-0 p-0">
+      <li><a href="../index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="destinations.html" data-i18n="nav_destinations">Destinations</a></li>
+      <li><a href="adventures.html" data-i18n="nav_adventures">Adventures</a></li>
+      <li><a href="shop.html" data-i18n="nav_shop">Shop</a></li>
+      <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="pt-28 pb-20">
+
+    <div class="max-w-4xl mx-auto px-4">
+      <header class="text-center mb-12 reveal">
+        <h1 class="section-title font-serif" data-i18n="contact_title">Get in Touch</h1>
+        <p class="section-subtitle mx-auto mt-3" data-i18n="contact_subtitle">Have a question or ready to plan your next adventure?</p>
+      </header>
+      <div class="grid md:grid-cols-2 gap-10">
+        <section class="rounded-2xl p-8 shadow-md reveal" style="background:var(--bg-card)" aria-labelledby="contact-form-heading">
+          <h2 id="contact-form-heading" class="sr-only">Contact form</h2>
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label for="c-name" class="block text-sm font-medium mb-1" data-i18n="contact_name">Full Name</label>
+              <input type="text" id="c-name" name="name" class="form-input" required autocomplete="name">
+            </div>
+            <div>
+              <label for="c-email" class="block text-sm font-medium mb-1" data-i18n="contact_email">Email Address</label>
+              <input type="email" id="c-email" name="email" class="form-input" required autocomplete="email">
+            </div>
+            <div>
+              <label for="c-message" class="block text-sm font-medium mb-1" data-i18n="contact_message">Your Message</label>
+              <textarea id="c-message" name="message" class="form-input" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" data-i18n="contact_send">Send Message</button>
+          </form>
+          <p id="contact-success" class="hidden text-green-600 mt-4 text-center" role="status" data-i18n="contact_success">Message sent successfully (demo).</p>
+        </section>
+        <aside class="space-y-6 reveal" aria-label="Contact information">
+          <section class="rounded-2xl p-6 shadow-md" style="background:var(--bg-card)">
+            <h3 class="font-semibold mb-2">Phone</h3>
+            <p style="color:var(--text-secondary)"><a href="tel:+212678910234">+212 678 910 234</a></p>
+          </section>
+          <section class="rounded-2xl p-6 shadow-md" style="background:var(--bg-card)">
+            <h3 class="font-semibold mb-2">Email</h3>
+            <p style="color:var(--text-secondary)"><a href="mailto:info@peakwave.com">info@peakwave.com</a></p>
+          </section>
+          <section class="rounded-2xl p-6 shadow-md" style="background:var(--bg-card)">
+            <h3 class="font-semibold mb-2">Location</h3>
+            <p style="color:var(--text-secondary)"><address class="not-italic">Casablanca, Morocco</address></p>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer pt-12 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-white/60">
+      <p>© 2025 Peak & Wave Adventures. <span data-i18n="footer_rights">All rights reserved.</span></p>
+    </div>
+  </footer>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/destinations.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

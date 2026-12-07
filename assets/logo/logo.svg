@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Orange sky circle -->
+  <circle cx="100" cy="90" r="70" fill="#EB7C33"/>
+  <!-- Sun -->
+  <circle cx="100" cy="55" r="12" fill="#FFFFFF"/>
+  <!-- Clouds subtle -->
+  <ellipse cx="70" cy="70" rx="18" ry="8" fill="#FFFFFF" opacity="0.7"/>
+  <ellipse cx="130" cy="65" rx="15" ry="7" fill="#FFFFFF" opacity="0.6"/>
+  <!-- Mountain peak silhouette -->
+  <path d="M60 110 L100 70 L140 110 Z" fill="#133D33"/>
+  <!-- Adventurer silhouette -->
+  <g fill="#000000">
+    <circle cx="100" cy="78" r="4"/>
+    <rect x="97" y="82" width="6" height="12" rx="1"/>
+    <path d="M97 94 L92 105 M103 94 L108 105" stroke="#000" stroke-width="2.5" fill="none"/>
+    <path d="M94 88 L88 95 M106 88 L112 95" stroke="#000" stroke-width="2" fill="none"/>
+  </g>
+  <!-- Blue wave -->
+  <path d="M30 130 Q60 100 100 120 Q140 140 170 110 Q180 130 170 150 Q100 180 30 150 Z" fill="#24AEE5"/>
+  <path d="M40 140 Q70 115 100 130 Q130 145 160 125" fill="none" stroke="#1a8fc4" stroke-width="3"/>
+</svg>
